@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANT Water Tank Cleaning — Chennai's Premier Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #09090b;
+    --deep: #0d0f14;
+    --card: #131620;
+    --gold: #c9a84c;
+    --gold-light: #e8c870;
+    --gold-dim: #8a6e2f;
+    --white: #f5f0e8;
+    --muted: #8a8a9a;
+    --border: rgba(201,168,76,0.15);
+    --r: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content:'';
+    position: fixed; inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top:0; width:100%; z-index:1000;
+    padding: 1.2rem 5vw;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,9,11,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    display:flex; align-items:center; gap:0.8rem;
+  }
+
+  .logo-icon {
+    width:38px; height:38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue', sans-serif;
+    font-size:1rem; letter-spacing:0.05em;
+    color: var(--black);
+    box-shadow: 0 0 20px rgba(201,168,76,0.3);
+  }
+
+  .nav-brand {
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.05rem; font-weight:600; letter-spacing:0.12em;
+    text-transform:uppercase;
+    color: var(--white);
+  }
+
+  .nav-brand span { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--black);
+    border:none; padding: 0.6rem 1.6rem;
+    font-family:'DM Sans',sans-serif; font-weight:500; font-size:0.82rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    border-radius:2px; cursor:pointer; text-decoration:none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display:inline-block;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+  }
+  .nav-cta:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,168,76,0.4); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh;
+    display:grid; place-items:center;
+    padding: 7rem 5vw 4rem;
+    position:relative; overflow:hidden;
+  }
+
+  .hero-bg {
+    position:absolute; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%),
+      linear-gradient(180deg, #09090b 0%, #0d0f14 100%);
+  }
+
+  .hero-grid-lines {
+    position:absolute; inset:0; z-index:0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at center, black 30%, transparent 70%);
+  }
+
+  .hero-content {
+    position:relative; z-index:1;
+    text-align:center; max-width:900px;
+  }
+
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    border: 1px solid var(--border);
+    padding: 0.4rem 1.2rem;
+    border-radius:100px;
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    background: rgba(201,168,76,0.05);
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content:'';
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:0.5;transform:scale(0.7)}
+  }
+
+  .hero-title {
+    font-family:'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight:700; line-height:0.9;
+    letter-spacing:-0.02em;
+    margin-bottom:1.5rem;
+    animation: fadeUp 0.9s 0.2s ease both;
+  }
+
+  .hero-title em {
+    font-style:italic; font-weight:300;
+    color:transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.6);
+    display:block;
+  }
+
+  .hero-title strong {
+    font-weight:700;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+
+  .hero-subtitle {
+    font-size:1rem; font-weight:300; color:var(--muted);
+    line-height:1.7; max-width:520px; margin:0 auto 2.5rem;
+    animation: fadeUp 0.9s 0.35s ease both;
+    letter-spacing:0.02em;
+  }
+
+  .hero-actions {
+    display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
+    animation: fadeUp 0.9s 0.5s ease both;
+    margin-bottom:3rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--black);
+    padding:1rem 2.4rem; border-radius:2px;
+    font-weight:500; font-size:0.9rem;
+    letter-spacing:0.1em; text-transform:uppercase;
+    text-decoration:none; border:none; cursor:pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 6px 30px rgba(201,168,76,0.35);
+    display:inline-block;
+  }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 40px rgba(201,168,76,0.5); }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color:var(--white); padding:1rem 2.4rem; border-radius:2px;
+    font-weight:400; font-size:0.9rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    text-decoration:none;
+    transition: background 0.25s, border-color 0.25s;
+    display:inline-flex; align-items:center; gap:0.6rem;
+  }
+  .btn-ghost:hover { background:rgba(201,168,76,0.08); border-color:var(--gold-dim); }
+
+  .hero-stats {
+    display:flex; justify-content:center; gap:3rem; flex-wrap:wrap;
+    animation: fadeUp 0.9s 0.65s ease both;
+  }
+
+  .stat {
+    text-align:center;
+  }
+  .stat-num {
+    font-family:'Cormorant Garamond',serif;
+    font-size:2.4rem; font-weight:700;
+    color:var(--gold);
+    line-height:1;
+  }
+  .stat-label {
+    font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--muted); margin-top:0.3rem;
+  }
+
+  /* ── SCROLL LINE ── */
+  .scroll-hint {
+    position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+    color:var(--muted); font-size:0.65rem; letter-spacing:0.2em; text-transform:uppercase;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .scroll-line {
+    width:1px; height:40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100%{opacity:0.3; transform:scaleY(1)}
+    50%{opacity:1; transform:scaleY(1.1)}
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-size:0.68rem; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:1rem;
+    display:flex; align-items:center; gap:0.8rem;
+  }
+  .section-label::before {
+    content:'';
+    width:30px; height:1px; background:var(--gold);
+  }
+
+  .section-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight:700; line-height:1.05;
+    margin-bottom:1rem;
+  }
+
+  .section-title em {
+    font-style:italic; font-weight:300; color:var(--gold);
+  }
+
+  /* ── WHY ── */
+  .why { background: var(--deep); }
+
+  .why-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:1.5rem;
+    margin-top:3rem;
+  }
+
+  @media(max-width:700px){
+    .why-grid { grid-template-columns:1fr; }
+    .features-grid { grid-template-columns:1fr; }
+    .reviews-grid { grid-template-columns:1fr; }
+  }
+
+  .why-card {
+    background: var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    padding:2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position:relative; overflow:hidden;
+  }
+  .why-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity:0; transition:opacity 0.3s;
+  }
+  .why-card:hover { border-color:var(--gold-dim); transform:translateY(-4px); }
+  .why-card:hover::before { opacity:1; }
+
+  .why-icon {
+    width:48px; height:48px;
+    background:rgba(201,168,76,0.1);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; margin-bottom:1.2rem;
+  }
+
+  .why-card h3 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.35rem; font-weight:600; margin-bottom:0.6rem;
+  }
+  .why-card p {
+    font-size:0.88rem; color:var(--muted); line-height:1.7;
+  }
+
+  /* ── SERVICES ── */
+  .services-intro {
+    display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start;
+    margin-bottom:4rem;
+  }
+  @media(max-width:800px){ .services-intro { grid-template-columns:1fr; gap:2rem; } }
+
+  .services-text p {
+    color:var(--muted); line-height:1.8; font-size:0.92rem; margin-top:1.2rem;
+  }
+
+  .price-callout {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid var(--border);
+    border-radius:var(--r);
+    padding:2rem;
+    position:relative;
+  }
+  .price-callout h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.1rem; font-weight:600; margin-bottom:0.5rem;
+  }
+  .price-callout p { font-size:0.85rem; color:var(--muted); }
+  .price-big {
+    font-family:'Cormorant Garamond',serif;
+    font-size:3rem; font-weight:700;
+    color:var(--gold); line-height:1; margin:0.5rem 0;
+  }
+  .price-note { font-size:0.75rem; color:var(--muted); letter-spacing:0.05em; }
+
+  .features-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    overflow:hidden;
+  }
+  @media(max-width:700px){ .features-grid { grid-template-columns:1fr; } }
+
+  .feature-item {
+    background:var(--card);
+    padding:2rem 1.8rem;
+    transition:background 0.3s;
+  }
+  .feature-item:hover { background:rgba(201,168,76,0.06); }
+
+  .feature-num {
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2.5rem; color:var(--gold-dim);
+    letter-spacing:0.05em; line-height:1;
+    margin-bottom:0.8rem;
+  }
+  .feature-item h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem; font-weight:600; margin-bottom:0.4rem;
+  }
+  .feature-item p { font-size:0.83rem; color:var(--muted); line-height:1.6; }
+
+  /* ── PROCESS ── */
+  .process { background:var(--deep); }
+
+  .process-steps {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    margin-top:3rem; position:relative;
+  }
+  @media(max-width:700px){ .process-steps { grid-template-columns:1fr 1fr; } }
+
+  .process-steps::before {
+    content:'';
+    position:absolute; top:28px; left:12.5%; right:12.5%;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+  }
+  @media(max-width:700px){ .process-steps::before { display:none; } }
+
+  .step {
+    padding:0 1.5rem;
+    text-align:center;
+  }
+
+  .step-circle {
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--card);
+    border:1px solid var(--gold-dim);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.3rem; color:var(--gold);
+    margin:0 auto 1.2rem;
+    position:relative; z-index:1;
+    box-shadow:0 0 20px rgba(201,168,76,0.15);
+    transition: box-shadow 0.3s, background 0.3s;
+  }
+  .step:hover .step-circle {
+    background:rgba(201,168,76,0.12);
+    box-shadow:0 0 30px rgba(201,168,76,0.35);
+  }
+
+  .step h4 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.1rem; font-weight:600; margin-bottom:0.4rem;
+  }
+  .step p { font-size:0.8rem; color:var(--muted); line-height:1.6; }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;
+    margin-top:3rem;
+  }
+
+  .review-card {
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--r);
+    padding:1.8rem;
+    transition:border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover { border-color:var(--gold-dim); transform:translateY(-4px); }
+
+  .stars {
+    color:var(--gold); font-size:0.85rem; letter-spacing:0.05em; margin-bottom:1rem;
+  }
+
+  .review-text {
+    font-size:0.88rem; color:var(--white);
+    line-height:1.75; margin-bottom:1.2rem;
+    font-style:italic;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1rem;
+  }
+
+  .reviewer {
+    display:flex; align-items:center; gap:0.8rem;
+  }
+  .reviewer-avatar {
+    width:36px; height:36px; border-radius:50%;
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-weight:600; font-size:0.8rem; color:var(--black);
+    flex-shrink:0;
+  }
+  .reviewer-name { font-size:0.82rem; font-weight:500; }
+  .reviewer-meta { font-size:0.72rem; color:var(--muted); margin-top:0.1rem; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:var(--deep);
+    padding:1.8rem 5vw;
+    display:flex; align-items:center;
+    justify-content:center; gap:4rem; flex-wrap:wrap;
+  }
+  .trust-item {
+    display:flex; align-items:center; gap:0.7rem;
+    font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  .trust-item svg { color:var(--gold); flex-shrink:0; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background:var(--deep);
+    text-align:center;
+    padding:7rem 5vw;
+    position:relative; overflow:hidden;
+  }
+  .cta-section::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .cta-section .section-title {
+    max-width:650px; margin:0 auto 1rem;
+    font-size:clamp(2.5rem,6vw,4.5rem);
+  }
+  .cta-section p {
+    color:var(--muted); font-size:0.95rem; max-width:450px;
+    margin:0 auto 2.5rem; line-height:1.7;
+  }
+  .cta-phone {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.8rem; font-weight:600; color:var(--gold);
+    text-decoration:none; margin-top:1.5rem;
+    transition: color 0.2s;
+    position:relative; z-index:1;
+  }
+  .cta-phone:hover { color:var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background:var(--black);
+    border-top:1px solid var(--border);
+    padding:3rem 5vw 2rem;
+  }
+  .footer-grid {
+    display:grid; grid-template-columns:2fr 1fr 1fr;
+    gap:3rem; margin-bottom:3rem;
+  }
+  @media(max-width:700px){ .footer-grid { grid-template-columns:1fr; gap:2rem; } }
+
+  .footer-brand {
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.6rem; font-weight:700; margin-bottom:0.8rem;
+    color:var(--gold);
+  }
+  .footer-desc { font-size:0.85rem; color:var(--muted); line-height:1.7; max-width:280px; }
+
+  .footer-col h5 {
+    font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:1.2rem;
+  }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:0.6rem; }
+  .footer-col ul li a {
+    font-size:0.85rem; color:var(--muted); text-decoration:none;
+    transition:color 0.2s;
+  }
+  .footer-col ul li a:hover { color:var(--white); }
+
+  .footer-bottom {
+    border-top:1px solid var(--border);
+    padding-top:1.5rem;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
+  }
+  .footer-bottom p { font-size:0.78rem; color:var(--muted); }
+  .footer-badges {
+    display:flex; gap:0.8rem; flex-wrap:wrap;
+  }
+  .badge {
+    border:1px solid var(--border);
+    border-radius:100px;
+    padding:0.3rem 0.9rem;
+    font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ── FLOAT PHONE BUTTON ── */
+  .float-phone {
+    position:fixed; bottom:2rem; right:2rem; z-index:900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color:var(--black);
+    width:60px; height:60px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 30px rgba(201,168,76,0.5);
+    text-decoration:none;
+    animation: floatBounce 3s ease infinite;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .float-phone:hover { transform:scale(1.1); box-shadow:0 12px 40px rgba(201,168,76,0.7); }
+  @keyframes floatBounce {
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-12px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .reveal {
+    opacity:0; transform:translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    width:60px; height:2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+    margin:1.5rem 0;
+  }
+
+  /* ── WOMEN OWNED BADGE ── */
+  .women-owned {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:rgba(201,168,76,0.08);
+    border:1px solid var(--border);
+    border-radius:100px;
+    padding:0.35rem 1rem;
+    font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--gold); margin-top:1rem;
+  }
+
+  /* Open now pill */
+  .open-pill {
+    display:inline-flex; align-items:center; gap:0.4rem;
+    background:rgba(52,211,153,0.1);
+    border:1px solid rgba(52,211,153,0.25);
+    border-radius:100px;
+    padding:0.3rem 0.8rem;
+    font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:#34d399;
+  }
+  .open-dot {
+    width:6px; height:6px; border-radius:50%;
+    background:#34d399;
+    box-shadow:0 0 6px #34d399;
+    animation:pulse 2s infinite;
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CALL BUTTON -->
+<a href="tel:6382834500" class="float-phone" aria-label="Call now">
+  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+  </svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">ANT</div>
+    <div class="nav-brand">ANT <span>Water</span> Tank</div>
+  </div>
+  <a href="tel:6382834500" class="nav-cta">Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span> Chennai's Premier Tank Cleaning
+    </div>
+    <h1 class="hero-title">
+      <em>Pure Water,</em>
+      <strong>Perfect Clean.</strong>
+    </h1>
+    <p class="hero-subtitle">
+      Professional overhead & sump tank cleaning for homes and buildings across Chennai — safe chemicals, certified team, same-day service.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:6382834500" class="btn-primary">📞 Book Instantly — Free Quote</a>
+      <a href="#reviews" class="btn-ghost">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        See Reviews
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Available</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    Scroll
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+    Safety Certified
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    On-Time Guarantee
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Non-Toxic Agents
+  </div>
+  <div class="trust-item">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    Women-Owned Business
+  </div>
+  <div class="trust-item">
+    <div class="open-pill"><span class="open-dot"></span>Open 24 Hours</div>
+  </div>
+</div>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="section-label">Why ANT</div>
+  <h2 class="section-title">We Don't Just Clean —<br><em>We Protect Your Family</em></h2>
+  <div class="gold-divider"></div>
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h3>Safety First, Always</h3>
+      <p>Our team follows strict safety and hygiene protocols on every job — proper PPE, industry-standard cleaning agents, and careful handling to protect your water supply and your family's health.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Immediate Response</h3>
+      <p>Customers praise our instant response time. We pick up, show up, and deliver — no waiting, no excuses. Available 24 hours, every day of the week including weekends and holidays.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💎</div>
+      <h3>Professional Equipment</h3>
+      <p>Well-equipped with industry-grade tools and the right cleaning agents for every tank type — overhead, sump, underground. Deep cleans that remove sludge, dirt, and bacteria effectively.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <h3>Genuinely Reasonable Pricing</h3>
+      <p>Our customers consistently call our pricing "reasonable" and "worth every rupee." Transparent quotes, no hidden charges — just excellent service at a fair price you'll feel good about.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-label">Services</div>
+  <div class="services-intro">
+    <div class="services-text">
+      <h2 class="section-title">Complete Tank <em>Cleaning Solutions</em></h2>
+      <p>From overhead terrace tanks to underground sumps, we handle all types with care and precision. Each service includes full drainage, sludge removal, wall scrubbing, sanitisation, and a post-clean inspection.</p>
+      <div class="women-owned">♀ Women-Owned · LGBTQ+ Friendly · Appointment Required</div>
+    </div>
+    <div class="price-callout reveal">
+      <h4>Online Estimates Available</h4>
+      <p>Get a quote without leaving home</p>
+      <div class="price-big">Free</div>
+      <p class="price-note">Call or WhatsApp · No obligation · Instant response</p>
+      <br>
+      <a href="tel:6382834500" class="btn-primary" style="font-size:0.82rem;padding:0.8rem 1.8rem;">
+        📞 063828 34500
+      </a>
+    </div>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-item">
+      <div class="feature-num">01</div>
+      <h4>Overhead Tank Cleaning</h4>
+      <p>Terrace & rooftop tanks fully drained, scrubbed 3× if required for heavy buildup, and sanitised.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">02</div>
+      <h4>Sump Cleaning</h4>
+      <p>Underground sump tanks cleaned thoroughly with safe solutions, sludge removed, walls cleaned.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">03</div>
+      <h4>Deep Cleaning Service</h4>
+      <p>For tanks not cleaned in over a year — multi-pass deep clean with premium agents for full restoration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">Simple. Fast. <em>Spotless.</em></h2>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-circle">01</div>
+      <h4>Book a Call</h4>
+      <p>Call or WhatsApp us — we respond immediately and schedule your visit.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">02</div>
+      <h4>We Arrive On Time</h4>
+      <p>Our trained team arrives at the agreed time with all equipment ready.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">03</div>
+      <h4>Deep Clean</h4>
+      <p>Full drain, sludge removal, scrub, and safe disinfection of the tank.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">04</div>
+      <h4>You're Satisfied</h4>
+      <p>We don't leave until the job is done right. Your approval is our standard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:var(--deep)">
+  <div class="section-label">What Clients Say</div>
+  <h2 class="section-title">Real Words From <em>Real Customers</em></h2>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"They responded immediately and completed the service on time as promised. A well-equipped and professional team. Honestly deserves more than a 5-star rating."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">G</div>
+        <div>
+          <div class="reviewer-name">Gowtham Ento</div>
+          <div class="reviewer-meta">Local Guide · 3 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The team arrived on time and followed proper safety and hygiene protocols throughout. They thoroughly drained the tank, removed sludge and dirt, and cleaned the inner walls using appropriate equipment."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">I</div>
+        <div>
+          <div class="reviewer-name">Irfan Deen</div>
+          <div class="reviewer-meta">Verified Customer · 3 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Tank was very dirty and not cleaned for over a year. They came on time, cleaned with liquids three times as it required deep cleaning. Pricing was too reasonable. Fully satisfied."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">J</div>
+        <div>
+          <div class="reviewer-name">Jayavelu J</div>
+          <div class="reviewer-meta">Verified Customer · 4 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Mr. Riyaz is really good at his work. Cleaned my water tank on terrace with all required safety and right equipment. He deserves really very good appreciation."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">K</div>
+        <div>
+          <div class="reviewer-name">kandakumar c</div>
+          <div class="reviewer-meta">Local Guide · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Very satisfied with the sump cleaning service. The team members were humble, friendly, and explained the work clearly. Excellent service. Highly recommended!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">H</div>
+        <div>
+          <div class="reviewer-name">Hema Siva</div>
+          <div class="reviewer-meta">Verified Customer · 2 months ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Excellent and neat work by Riyaaz. He's such an innocent and lovely person. Definitely, we will call them again."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">B</div>
+        <div>
+          <div class="reviewer-name">Buttu Beta</div>
+          <div class="reviewer-meta">Verified Customer · 1 month ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div style="position:relative;z-index:1">
+    <div class="section-label" style="justify-content:center">Book Your Clean</div>
+    <h2 class="section-title">Your Tank Deserves <em>the Best.</em></h2>
+    <p>Call now for a free estimate. We're available 24/7, respond immediately, and serve all areas in and around Chennai.</p>
+    <a href="tel:6382834500" class="btn-primary" style="font-size:1rem;padding:1.1rem 2.8rem;">
+      📞 Book Now — 063828 34500
+    </a>
+    <br>
+    <a href="tel:6382834500" class="cta-phone">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      063828 34500
+    </a>
+    <p style="margin-top:1rem;font-size:0.8rem;">
+      📍 9/271 Abdul Kalam St, Vandalur, Mannivakkam, Chennai 600048
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">ANT Water Tank Cleaning</div>
+      <p class="footer-desc">Chennai's trusted overhead and sump tank cleaning specialists. Professional, punctual, and priced fairly — serving residential and commercial properties 24/7.</p>
+      <div class="women-owned" style="margin-top:1rem">♀ Women-Owned Business</div>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Overhead Tank Cleaning</a></li>
+        <li><a href="#">Sump Cleaning</a></li>
+        <li><a href="#">Deep Cleaning</a></li>
+        <li><a href="#">Online Estimates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:6382834500">063828 34500</a></li>
+        <li><a href="#">Vandalur, Chennai</a></li>
+        <li><a href="#">Open 24/7</a></li>
+        <li><a href="#">LGBTQ+ Friendly</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ANT Water Tank Cleaning Service. All rights reserved.</p>
+    <div class="footer-badges">
+      <span class="badge">Safety Certified</span>
+      <span class="badge">Women-Owned</span>
+      <span class="badge">5★ Google</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children inside grids
+  document.querySelectorAll('.why-grid, .features-grid, .reviews-grid, .process-steps').forEach(grid => {
+    grid.querySelectorAll(':scope > *').forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
